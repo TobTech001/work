@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshHarvest Farms | Premium Vegetables & Farming</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles & Variables */
+        :root {
+            --primary-red: #d32f2f;
+            --fresh-green: #2e7d32;
+            --earthy-brown: #5d4037;
+            --light-green: #c8e6c9;
+            --light-brown: #d7ccc8;
+            --white: #ffffff;
+            --off-white: #f5f5f5;
+            --text-dark: #333333;
+            --text-medium: #555555;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --border-radius: 8px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--off-white);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--fresh-green);
+            text-align: center;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 4px;
+            background-color: var(--primary-red);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--earthy-brown);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-medium);
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--fresh-green);
+            color: var(--white);
+            padding: 12px 28px;
+            border-radius: var(--border-radius);
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-light {
+            background-color: var(--white);
+        }
+
+        .section-off-white {
+            background-color: var(--off-white);
+        }
+
+        .section-green {
+            background-color: var(--light-green);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            color: var(--fresh-green);
+            font-size: 2rem;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--fresh-green);
+        }
+
+        .logo-text span {
+            color: var(--primary-red);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 30px;
+        }
+
+        .nav-menu a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-red);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--fresh-green);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('im5.jpg') no-repeat center center/cover;
+            color: var(--white);
+            text-align: center;
+            padding: 180px 0 100px;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--off-white);
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-image {
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Crops Section */
+        .crops-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .crop-card {
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .crop-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .crop-image {
+            height: 180px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .crop-content {
+            padding: 20px;
+        }
+
+        .crop-icon {
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .season {
+            display: inline-block;
+            background-color: var(--light-green);
+            color: var(--fresh-green);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Practices Section */
+        .practices-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .practice-card {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .practice-icon {
+            font-size: 2.5rem;
+            color: var(--fresh-green);
+            margin-bottom: 20px;
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 200px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        /* Market Section */
+        .market-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            align-items: start;
+        }
+
+        .availability-table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+
+        .availability-table th,
+        .availability-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--light-brown);
+        }
+
+        .availability-table th {
+            background-color: var(--fresh-green);
+            color: var(--white);
+        }
+
+        .availability-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background-color: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .status-limited {
+            background-color: #fff3e0;
+            color: #ef6c00;
+        }
+
+        .contact-form {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--light-brown);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--earthy-brown);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-column p, 
+        .footer-column a {
+            color: var(--light-brown);
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.4rem;
+            }
+            
+            h2 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 20px 0;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .nav-menu li {
+                margin: 15px 0;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 120px 0 60px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .practice-card,
+            .contact-form {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-seedling logo-icon"></i>
+                <div class="logo-text">Fresh<span>Harvest</span></div>
+            </div>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About the Farm</a></li>
+                <li><a href="#crops">Our Crops</a></li>
+                <li><a href="#practices">Farming Practices</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#market">Market Availability</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Premium Quality Vegetables From Our Farm To Your Table</h1>
+            <p>FreshHarvest Farms specializes in high-yield cultivation of tomatoes, Scotch Bonnet Peppers, Cayenne Pepper (bawa), and cucumbers using sustainable farming practices that ensure quality and freshness.</p>
+            <a href="#contact" class="btn">Contact for Bulk Orders</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section-light" id="about">
+        <div class="container">
+            <h2>About Our Farm</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>Located in the fertile agricultural region, FreshHarvest Farms has been cultivating premium vegetables for over 15 years. Our 200-acre farm utilizes modern irrigation systems and sustainable farming methods to produce the highest quality tomatoes, rodo peppers, onions (bawa), and cucumbers.</p>
+                    <p>We maintain strict quality control measures at every stage of production, from seed selection to harvest and packaging. Our commitment to sustainable practices ensures that we not only deliver exceptional produce but also protect the environment for future generations.</p>
+                    <p>Our dedicated team of agricultural experts continuously works to improve yield and quality while maintaining the natural taste and nutritional value of our vegetables.</p>
+                    <a href="#contact" class="btn">Visit Our Farm</a>
+                </div>
+                <div class="about-image">
+                    <img src="im7.jpg" alt="Farm landscape with crops">
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crops Section -->
+    <section class="section-off-white" id="crops">
+        <div class="container">
+            <h2>Our Premium Crops</h2>
+            <div class="crops-grid">
+                <!-- Tomato -->
+                <div class="crop-card">
+                    <div class="crop-image" style="background-image: url('https://images.unsplash.com/photo-1592924357228-91a4daadcfea?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');"></div>
+                    <div class="crop-content">
+                        <i class="fas fa-apple-alt crop-icon"></i>
+                        <h3>Tomatoes</h3>
+                        <p>Juicy, vine-ripened tomatoes with perfect balance of sweetness and acidity. Grown in greenhouses for year-round availability.</p>
+                        <p><strong>Benefits:</strong> Rich in lycopene, vitamins C and K, excellent for salads, sauces, and fresh consumption.</p>
+                        <div class="season">Harvest: Year-round, peak season March-August</div>
+                    </div>
+                </div>
+                
+                <!-- Rodo Pepper -->
+                <div class="crop-card">
+                    <div class="crop-image" style="background-image: url('im1.jpg');"></div>
+                    <div class="crop-content">
+                        <i class="fas fa-pepper-hot crop-icon"></i>
+                        <h3>scotch Bonnet</h3>
+                        <p>Fiery hot peppers with intense flavor and vibrant red color. Carefully cultivated for consistent heat levels and aroma.</p>
+                        <p><strong>Benefits:</strong> High in capsaicin, vitamins A and C, adds spice and flavor to traditional and contemporary dishes.</p>
+                        <div class="season">Harvest: September-February</div>
+                    </div>
+                </div>
+                
+                <!-- Onion (Bawa) -->
+                <div class="crop-card">
+                    <div class="crop-image" style="background-image: url('im2.png');"></div>
+                    <div class="crop-content">
+                        <i class="fas fa-onion crop-icon"></i>
+                        <h3>Cayenne Pepper (Bawa)</h3>
+                        <p>Firm, flavorful hot peppers with excellent storage properties. Grown in well-drained soils to develop full flavor profile.</p>
+                        <p><strong>Benefits:</strong> Rich in antioxidants, anti-inflammatory properties, essential base for countless recipes.</p>
+                        <div class="season">Harvest: October-March</div>
+                    </div>
+                </div>
+                
+                <!-- Cucumber -->
+                <div class="crop-card">
+                    <div class="crop-image" style="background-image: url('im3.webp');"></div>
+                    <div class="crop-content">
+                        <i class="fas fa-leaf crop-icon"></i>
+                        <h3>Cucumbers</h3>
+                        <p>Crisp, refreshing cucumbers with thin skin and minimal seeds. Grown on vertical trellises for optimal shape and quality.</p>
+                        <p><strong>Benefits:</strong> High water content, vitamins K and B, excellent for hydration, salads, and fresh snacks.</p>
+                        <div class="season">Harvest: April-September</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Farming Practices Section -->
+    <section class="section-green" id="practices">
+        <div class="container">
+            <h2>Our Farming Practices</h2>
+            <div class="practices-container">
+                <div class="practice-card">
+                    <i class="fas fa-tint practice-icon"></i>
+                    <h3>Drip Irrigation</h3>
+                    <p>Precision watering system that delivers water directly to plant roots, reducing waste by up to 60% compared to traditional methods.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <i class="fas fa-recycle practice-icon"></i>
+                    <h3>Crop Rotation</h3>
+                    <p>Strategic rotation of crops to maintain soil fertility, reduce pests and diseases, and ensure sustainable production year after year.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <i class="fas fa-leaf practice-icon"></i>
+                    <h3>Integrated Pest Management</h3>
+                    <p>Combining biological, cultural, and mechanical methods to control pests with minimal environmental impact.</p>
+                </div>
+                
+                <div class="practice-card">
+                    <i class="fas fa-seedling practice-icon"></i>
+                    <h3>Quality Assurance</h3>
+                    <p>Rigorous testing at every stage from planting to harvest to ensure only the highest quality produce reaches our customers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="section-light" id="gallery">
+        <div class="container">
+            <h2>Farm Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="im4.jpg" alt="Tomato field">
+                </div>
+                <div class="gallery-item">
+                    <img src="im5.jpg" alt="Harvesting vegetables">
+                </div>
+                <div class="gallery-item">
+                    <img src="im6.jpg" alt="Rodo peppers close up">
+                </div>
+                <div class="gallery-item">
+                    <img src="im7.jpg" alt="Onion field">
+                </div>
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Availability Section -->
+    <section class="section-off-white" id="market">
+        <div class="container">
+            <h2>Market Availability & Bulk Orders</h2>
+            <div class="market-content">
+                <div>
+                    <h3>Crop Availability</h3>
+                    <p>Check current availability and place orders for wholesale quantities. We supply to supermarkets, restaurants, food processors, and exporters.</p>
+                    <table class="availability-table">
+                        <thead>
+                            <tr>
+                                <th>Crop</th>
+                                <th>Current Status</th>
+                                <th>Price per Crate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Tomatoes</td>
+                                <td><span class="status status-available">Available</span></td>
+                                <td>$20 - $80</td>
+                            </tr>
+                            <tr>
+                                <td>Scotch Bonnet Peppers</td>
+                                <td><span class="status status-limited">Limited</span></td>
+                                <td>$15 - $70</td>
+                            </tr>
+                            <tr>
+                                <td>Cayenne Pepper (Bawa)</td>
+                                <td><span class="status status-available">Available</span></td>
+                                <td>$20 - $70</td>
+                            </tr>
+                            <tr>
+                                <td>Cucumbers</td>
+                                <td><span class="status status-available">Available</span></td>
+                                <td>$15 - $50</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p style="margin-top: 20px; font-size: 0.9rem; font-weight: bold;"><em> Note: Prices vary based on season, volume, and quality grade. Contact us for exact quotations.</em></p>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Request Quote</h3>
+                    <form id="quoteForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="company">Company Name</label>
+                            <input type="text" id="company">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="crop">Crop of Interest</label>
+                            <select id="crop" required>
+                                <option value="">Select a crop</option>
+                                <option value="tomatoes">Tomatoes</option>
+                                <option value="rodo">Scotch Bonnet Peppers</option>
+                                <option value="onions">Cayenne Pepper (Bawa)</option>
+                                <option value="cucumbers">Cucumbers</option>
+                                <option value="multiple">Multiple Crops</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="quantity">Estimated Quantity Per (CRATE)</label>
+                            <input type="number" id="quantity" min="100" step="100" placeholder="e.g., 500">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Additional Requirements</label>
+                            <textarea id="message" rows="4"></textarea>
+                        </div>
+                        <button type="submit" class="btn">Request Quote</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section-light" id="contact">
+        <div class="container">
+            <h2>Contact Our Farm</h2>
+            <div class="about-content">
+                <div>
+                    <h3>Get in Touch</h3>
+                    <p>We welcome inquiries from wholesalers, retailers, food processors, and export partners. Visit our farm or contact us for more information.</p>
+                    
+                    <div style="margin-top: 30px;">
+                        <h4>Contact Information</h4>
+                        <p><i class="fas fa-map-marker-alt" style="color: var(--primary-red); margin-right: 10px;"></i> Iregun 2, Iperu Remo, Ogun State, Nigeria</p>
+                        <p><i class="fas fa-phone" style="color: var(--primary-red); margin-right: 10px;"></i> +234 913 078 4608</p>
+                        <p><i class="fas fa-envelope" style="color: var(--primary-red); margin-right: 10px;"></i> adegoketoheeb26@gmail.com</p>
+                        <p><i class="fas fa-clock" style="color: var(--primary-red); margin-right: 10px;"></i> Mon - Fri: 8:00 AM - 6:00 PM</p>
+                    </div>
+                    
+                    <div style="margin-top: 30px;">
+                        <h4>Logistics & Distribution</h4>
+                        <p>We offer reliable logistics services with temperature-controlled transportation to ensure freshness. We serve clients across West Africa and export to international markets.</p>
+                    </div>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1374&q=80" alt="Farm delivery truck">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>FreshHarvest Farms</h3>
+                    <p>Specializing in premium tomatoes, Scotch Bonnet Peppers, Cayenne Pepper (bawa), and cucumbers through sustainable, high-yield farming practices.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <a href="#home">Home</a>
+                    <a href="#about">About the Farm</a>
+                    <a href="#crops">Our Crops</a>
+                    <a href="#market">Market Availability</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Our Crops</h3>
+                    <a href="#crops">Tomatoes</a>
+                    <a href="#crops">Scotch Bonnet Peppers</a>
+                    <a href="#crops">Cayenne Pepper (Bawa)</a>
+                    <a href="#crops">Cucumbers</a>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Business Inquiries</h3>
+                    <p>For wholesale orders and export inquiries:</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 8px;"></i> adegoketoheeb26@gmail.com</p>
+                    <p><i class="fas fa-phone" style="margin-right: 8px;"></i> +234 913 078 4608</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2026 FreshHarvest Farms. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navMenu = document.getElementById('navMenu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navMenu.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Form submission - open WhatsApp chat with prefilled message
+        document.getElementById('quoteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            if (!this.checkValidity()) {
+                this.reportValidity();
+                return;
+            }
+
+            const name = document.getElementById('name').value.trim();
+            const company = document.getElementById('company').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const crop = document.getElementById('crop').value;
+            const quantity = document.getElementById('quantity').value.trim();
+            const details = document.getElementById('message').value.trim();
+
+            const phone = '2349130784608';
+            const message = `Hello FreshHarvest Farms, I would like a quote.\n\nName: ${name}\nCompany: ${company}\nEmail: ${email}\nCrop: ${crop}\nQuantity (KG): ${quantity}\nDetails: ${details}`;
+            const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+
+            window.open(waUrl, '_blank');
+            this.reset();
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
